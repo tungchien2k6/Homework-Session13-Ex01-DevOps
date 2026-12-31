@@ -1,0 +1,8 @@
+Trả lời câu hỏi bẫy về metrics_path trong Spring Boot:
+Endpoint mặc định của Prometheus: /metrics.
+Endpoint của Spring Boot: /actuator/prometheus 
+(khi tích hợp Spring Boot Actuator và Micrometer Prometheus Registry).
+Có cần thêm metrics_path không? Bắt buộc có. Nếu bỏ qua chỉ thị 
+metrics_path: '/actuator/prometheus', Prometheus sẽ tự động gửi request tới 
+http://host.docker.internal:8080/metrics, và Spring Boot sẽ trả về mã lỗi 
+404 Not Found (mục tiêu vẫn bị DOWN).
